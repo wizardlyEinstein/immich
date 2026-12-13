@@ -14,6 +14,3 @@ resources:
 - immich.yaml
 - ingress.yaml
 - namespace.yaml
-
-generators:
-- secrets.yaml
