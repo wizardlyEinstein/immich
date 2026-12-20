@@ -479,7 +479,7 @@ metadata:
     helm.sh/chart: immich-0.8.0
 spec:
   revisionHistoryLimit: 3
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -560,7 +560,7 @@ metadata:
     helm.sh/chart: immich-0.8.0
 spec:
   revisionHistoryLimit: 3
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -655,7 +655,7 @@ metadata:
     helm.sh/chart: postgresql-16.0.0
     app.kubernetes.io/component: primary
 spec:
-  replicas: 0
+  replicas: 1
   serviceName: immich-postgresql-hl
   updateStrategy:
     rollingUpdate: {}
@@ -834,7 +834,7 @@ metadata:
     helm.sh/chart: redis-19.5.3
     app.kubernetes.io/component: master
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich
