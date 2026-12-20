@@ -725,6 +725,8 @@ spec:
             - name: POSTGRESQL_VOLUME_DIR
               value: "/bitnami/postgresql"
             - name: PGDATA
+              value: "/bitnami/postgresql/data/19"
+            - name: PGDATAOLD
               value: "/bitnami/postgresql/data"
             # Authentication
             - name: POSTGRES_USER
