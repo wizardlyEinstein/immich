@@ -8,7 +8,7 @@ images:
 - name: ghcr.io/immich-app/immich-server
   newTag: v4.0.0
 - name: ghcr.io/immich-app/postgres
-  newTag: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+  newTag: 19-vectorchord1.5.0-upgrade
 
 resources:
 - immich.yaml
