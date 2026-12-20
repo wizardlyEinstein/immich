@@ -479,7 +479,7 @@ metadata:
     helm.sh/chart: immich-0.8.0
 spec:
   revisionHistoryLimit: 3
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
@@ -560,7 +560,7 @@ metadata:
     helm.sh/chart: immich-0.8.0
 spec:
   revisionHistoryLimit: 3
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
@@ -605,6 +605,8 @@ spec:
           volumeMounts:
             - name: library
               mountPath: /usr/src/app/upload
+            - name: cache 
+              mountPath: /cache
           livenessProbe:
             failureThreshold: 3
             httpGet:
@@ -634,6 +636,10 @@ spec:
           hostPath:
             path: /ssd/encrypted/k3s/immich/library
             type: Directory
+        - name: cache 
+          hostPath:
+            path: /ssd/encrypted/k3s/immich/cache
+            type: Directory
 ---
 # Source: immich/charts/postgresql/templates/primary/statefulset.yaml
 apiVersion: apps/v1
@@ -649,7 +655,7 @@ metadata:
     helm.sh/chart: postgresql-16.0.0
     app.kubernetes.io/component: primary
 spec:
-  replicas: 1
+  replicas: 0
   serviceName: immich-postgresql-hl
   updateStrategy:
     rollingUpdate: {}
@@ -826,7 +832,7 @@ metadata:
     helm.sh/chart: redis-19.5.3
     app.kubernetes.io/component: master
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich
